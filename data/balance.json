@@ -1,0 +1,411 @@
+{
+  "meta": {
+    "title": "Пивная деревня",
+    "spec_version": "1.1",
+    "spec_date": "2026-12-28",
+    "status": "стартовые числа из ТЗ; в игре ещё не проверялись"
+  },
+  "world": {
+    "width": 70,
+    "height": 70,
+    "tile_width": 64,
+    "tile_height": 32,
+    "building_zone": {
+      "width": 60,
+      "height": 60
+    }
+  },
+  "time": {
+    "ticks_per_second": 20,
+    "seconds_per_tick": 0.05
+  },
+  "resources": {
+    "melnik": {
+      "label": "Мельник",
+      "color": "#E7B93F",
+      "start": 500
+    },
+    "badlight": {
+      "label": "Бадлайт",
+      "color": "#4C96D9",
+      "start": 250
+    }
+  },
+  "brewery": {
+    "label": "Пивоварня",
+    "size": [4, 4],
+    "capacity_per_resource": {
+      "melnik": 1000,
+      "badlight": 1000
+    },
+    "levels": [
+      {
+        "level": 1,
+        "hp": 2500,
+        "upgrade_cost": null
+      },
+      {
+        "level": 2,
+        "hp": 3500,
+        "upgrade_cost": {
+          "melnik": 5000,
+          "badlight": 2000
+        }
+      }
+    ]
+  },
+  "storages": {
+    "label": "Хранилище",
+    "size": [3, 3],
+    "types": {
+      "melnik": {
+        "label": "Хранилище Мельника",
+        "capacity_resource": "melnik",
+        "cost_resource": "badlight"
+      },
+      "badlight": {
+        "label": "Хранилище Бадлайта",
+        "capacity_resource": "badlight",
+        "cost_resource": "melnik"
+      }
+    },
+    "levels": [
+      {"level": 1, "hp": 400, "capacity": 1000, "cost": 300},
+      {"level": 2, "hp": 500, "capacity": 1500, "cost": 500},
+      {"level": 3, "hp": 600, "capacity": 2200, "cost": 800},
+      {"level": 4, "hp": 700, "capacity": 3000, "cost": 1200},
+      {"level": 5, "hp": 800, "capacity": 4000, "cost": 1800},
+      {"level": 6, "hp": 900, "capacity": 5500, "cost": 2600},
+      {"level": 7, "hp": 1000, "capacity": 7000, "cost": 3600},
+      {"level": 8, "hp": 1100, "capacity": 9000, "cost": 5000}
+    ]
+  },
+  "wells": {
+    "label": "Скважина",
+    "size": [2, 2],
+    "types": {
+      "melnik": {
+        "label": "Скважина Мельника",
+        "resource": "melnik",
+        "cost_resource": "badlight"
+      },
+      "badlight": {
+        "label": "Скважина Бадлайта",
+        "resource": "badlight",
+        "cost_resource": "melnik"
+      }
+    },
+    "levels": [
+      {
+        "level": 1,
+        "hp": 400,
+        "capacity": 200,
+        "cost": 150,
+        "rate_per_minute": {"melnik": 10, "badlight": 5}
+      },
+      {
+        "level": 2,
+        "hp": 480,
+        "capacity": 200,
+        "cost": 300,
+        "rate_per_minute": {"melnik": 15, "badlight": 8}
+      },
+      {
+        "level": 3,
+        "hp": 580,
+        "capacity": 500,
+        "cost": 700,
+        "rate_per_minute": {"melnik": 22, "badlight": 11}
+      },
+      {
+        "level": 4,
+        "hp": 700,
+        "capacity": 500,
+        "cost": 1400,
+        "rate_per_minute": {"melnik": 30, "badlight": 15}
+      }
+    ],
+    "test_production_multiplier": 10
+  },
+  "bar": {
+    "label": "Бар",
+    "size": [3, 3],
+    "levels": [
+      {
+        "level": 1,
+        "hp": 800,
+        "army_slots": 30,
+        "cost": {"melnik": 400}
+      },
+      {
+        "level": 2,
+        "hp": 1100,
+        "army_slots": 45,
+        "cost": {"melnik": 2000, "badlight": 800}
+      }
+    ]
+  },
+  "walls": {
+    "size": [1, 1],
+    "types": {
+      "yellow": {
+        "label": "Жёлтая стена",
+        "level": 1,
+        "hp": 400,
+        "build_cost": {"melnik": 50}
+      },
+      "blue": {
+        "label": "Синяя стена",
+        "level": 2,
+        "hp": 700,
+        "upgrade_from": "yellow",
+        "upgrade_cost": {"badlight": 100}
+      }
+    }
+  },
+  "availability": {
+    "by_brewery_level": {
+      "1": {
+        "walls": {"limit": 30, "max_level": 1, "allowed": ["yellow"]},
+        "melnik_wells": {"limit": 2, "max_level": 2},
+        "badlight_wells": {"limit": 2, "max_level": 2},
+        "melnik_storages": {"limit": 2, "max_level": 4},
+        "badlight_storages": {"limit": 2, "max_level": 4},
+        "cannon": {"limit": 2, "max_level": 1},
+        "crane": {"limit": 1, "max_level": 1},
+        "altar": {"limit": 0, "max_level": 0},
+        "bar": {"limit": 1, "max_level": 1}
+      },
+      "2": {
+        "walls": {"limit": 60, "max_level": 2, "allowed": ["yellow", "blue"]},
+        "melnik_wells": {"limit": 4, "max_level": 4},
+        "badlight_wells": {"limit": 4, "max_level": 4},
+        "melnik_storages": {"limit": 2, "max_level": 8},
+        "badlight_storages": {"limit": 2, "max_level": 8},
+        "cannon": {"limit": 2, "max_level": 2},
+        "crane": {"limit": 2, "max_level": 2},
+        "altar": {"limit": 1, "max_level": 1},
+        "bar": {"limit": 1, "max_level": 2}
+      }
+    }
+  },
+  "defenses": {
+    "cannon": {
+      "label": "Пивная пушка",
+      "size": [2, 2],
+      "levels": [
+        {
+          "level": 1,
+          "hp": 600,
+          "damage_per_shot": 90,
+          "shot_interval_ticks": 30,
+          "damage_per_second": 60,
+          "range": 8,
+          "splash_radius": 1,
+          "cost": {"melnik": 500}
+        },
+        {
+          "level": 2,
+          "hp": 800,
+          "damage_per_shot": 120,
+          "shot_interval_ticks": 30,
+          "damage_per_second": 80,
+          "range": 8,
+          "splash_radius": 1,
+          "cost": {"melnik": 1500}
+        }
+      ],
+      "ability": {
+        "id": "foam_salvo",
+        "label": "Пенный залп",
+        "cooldown_seconds": 30,
+        "next_shot_splash_radius": 2,
+        "slow_percent": 30,
+        "slow_seconds": 3
+      }
+    },
+    "crane": {
+      "label": "Пивной кран",
+      "size": [2, 2],
+      "levels": [
+        {
+          "level": 1,
+          "hp": 500,
+          "damage_per_tick": 2,
+          "damage_per_second": 40,
+          "range": 6,
+          "cost": {"melnik": 600}
+        },
+        {
+          "level": 2,
+          "hp": 700,
+          "damage_per_tick": 3,
+          "damage_per_second": 60,
+          "range": 6,
+          "cost": {"melnik": 1800}
+        }
+      ],
+      "ability": {
+        "id": "full_pressure",
+        "label": "Полный напор",
+        "cooldown_seconds": 30,
+        "damage_multiplier": 1.5,
+        "duration_seconds": 4,
+        "overheat_seconds": 2
+      }
+    },
+    "altar": {
+      "label": "Алтарь Артёма",
+      "size": [3, 3],
+      "levels": [
+        {
+          "level": 1,
+          "hp": 1200,
+          "range": 6,
+          "hero": "artem",
+          "cost": {"badlight": 1500}
+        }
+      ],
+      "ability": {
+        "id": "ground_slam",
+        "label": "Удар о землю",
+        "cooldown_seconds": 25,
+        "damage": 150,
+        "radius": 2,
+        "stun_seconds": 1
+      }
+    }
+  },
+  "defense_rules": {
+    "max_active": 2,
+    "activation_delay_seconds": 3,
+    "aim_modes": ["manual", "nearest", "until_end"]
+  },
+  "fighters": {
+    "kirill": {
+      "label": "Кирилл",
+      "role": "обычный атакующий",
+      "unlock_brewery_level": 1,
+      "source": ["bar", "brewery"],
+      "hp": 900,
+      "damage": 40,
+      "attack_interval_ticks": 20,
+      "range": 1,
+      "speed_cells_per_second": 2,
+      "army_slots": 5,
+      "cost": {"melnik": 80}
+    },
+    "egor": {
+      "label": "Егор",
+      "role": "стрелок пробками",
+      "unlock_brewery_level": 1,
+      "source": ["bar", "brewery"],
+      "hp": 350,
+      "damage": 35,
+      "attack_interval_ticks": 20,
+      "range": 4,
+      "speed_cells_per_second": 2.5,
+      "army_slots": 4,
+      "cost": {"melnik": 60},
+      "ability": {
+        "id": "cork_volley",
+        "label": "Дальний залп",
+        "unlock_brewery_level": 2,
+        "cooldown_seconds": 18,
+        "long_shots": 3,
+        "long_range": 10
+      }
+    },
+    "lev": {
+      "label": "Лев",
+      "role": "бочкобой, стенолом",
+      "unlock_brewery_level": 2,
+      "source": ["bar", "brewery"],
+      "hp": 650,
+      "damage": 60,
+      "attack_interval_ticks": 30,
+      "range": 1,
+      "speed_cells_per_second": 2.2,
+      "army_slots": 6,
+      "cost": {"melnik": 100, "badlight": 40},
+      "damage_multiplier_vs_walls": 4,
+      "ability": {
+        "id": "barrel_boost",
+        "label": "Разгон бочки",
+        "unlock_brewery_level": 2,
+        "cooldown_seconds": 25,
+        "damage": 300,
+        "radius": 1.5,
+        "speed_multiplier": 2.5
+      }
+    },
+    "artem": {
+      "label": "Артём",
+      "role": "герой атаки и защиты",
+      "unlock_brewery_level": 2,
+      "source": ["altar"],
+      "hp": 1800,
+      "damage": 220,
+      "attack_interval_ticks": 40,
+      "range": 1.5,
+      "speed_cells_per_second": 1.8,
+      "army_slots": 0,
+      "cost": null,
+      "attack_windup_ticks": 10,
+      "attack_damage_on_contact": true,
+      "defense_zone": 6,
+      "ability": {
+        "id": "ground_slam",
+        "label": "Удар о землю",
+        "unlock_brewery_level": 2,
+        "cooldown_seconds": 25,
+        "damage": 150,
+        "radius": 2,
+        "stun_seconds": 1
+      }
+    }
+  },
+  "match": {
+    "preparation_seconds": 30,
+    "battle_seconds": 180,
+    "rounds": 2,
+    "stars": {
+      "one_star_min_destroyed_percent": 50,
+      "two_stars_requires_brewery": true,
+      "brewery_destroyed_min_stars": 1,
+      "three_stars_destroyed_percent": 100
+    },
+    "tiebreakers": ["stars", "destruction_percent", "time_to_score"],
+    "time_tiebreak_prefers": "faster",
+    "fallback_army": {
+      "condition": "не хватает ресурсов и воинов перед матчем",
+      "grant": {"kirill": 2, "egor": 2}
+    }
+  },
+  "rewards": {
+    "participation": {"melnik": 100, "badlight": 40},
+    "loot_max_percent_of_defender_stock": 10,
+    "loot_scaled_by_destruction_percent": true,
+    "defender_loses_same_loot": true,
+    "buildings_restore_free": true,
+    "deployed_warriors_consumed": true,
+    "undeployed_warriors_kept": true
+  },
+  "bots": {
+    "reaction_delay_seconds": {
+      "easy": 2.0,
+      "medium": 1.0,
+      "hard": 0.3
+    },
+    "self_play_battles": 1000,
+    "attack_ability_health_below_percent": 50,
+    "attack_ability_min_nearby_targets": 2
+  },
+  "balance_targets": {
+    "target_average_destruction_percent": {"min": 50, "max": 70},
+    "max_three_star_rate_percent": 15,
+    "hp_adjustment_percent": 10,
+    "if_above_target": "increase_defense_hp",
+    "if_below_target": "increase_fighter_hp"
+  }
+}

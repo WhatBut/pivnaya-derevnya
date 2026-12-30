@@ -1,0 +1,196 @@
+{
+  "generator": "blender/build_warriors.py",
+  "packer": "tools/pack_warrior_animations.py",
+  "camera": {
+    "type": "orthographic 2:1 isometric, first sprite camera",
+    "elevation_deg": 30.0,
+    "azimuth_deg": -45.0,
+    "design_size_px": [
+      256,
+      256
+    ],
+    "design_anchor_px": [
+      128,
+      171
+    ],
+    "frame_size_px": [
+      512,
+      512
+    ],
+    "frame_anchor_px": [
+      256.0,
+      342.0
+    ],
+    "display_scale": 0.5
+  },
+  "states": [
+    "idle",
+    "walk",
+    "attack",
+    "ability",
+    "death"
+  ],
+  "state_frames": {
+    "idle": 4,
+    "walk": 6,
+    "attack": 6,
+    "ability": 6,
+    "death": 6
+  },
+  "directions": [
+    {
+      "index": 0,
+      "name": "down_right",
+      "label": "вниз-вправо",
+      "facing": [
+        1,
+        0
+      ],
+      "yaw_deg": 0
+    },
+    {
+      "index": 1,
+      "name": "down_left",
+      "label": "вниз-влево",
+      "facing": [
+        0,
+        1
+      ],
+      "yaw_deg": -90
+    },
+    {
+      "index": 2,
+      "name": "up_left",
+      "label": "вверх-влево",
+      "facing": [
+        -1,
+        0
+      ],
+      "yaw_deg": 180
+    },
+    {
+      "index": 3,
+      "name": "up_right",
+      "label": "вверх-вправо",
+      "facing": [
+        0,
+        -1
+      ],
+      "yaw_deg": 90
+    }
+  ],
+  "warriors": {
+    "kirill": {
+      "label": "Кирилл",
+      "role": "щитоносец, танк",
+      "height_m": 1.65,
+      "sheets": {
+        "d0_idle": "res://assets/units/kirill/kirill_d0_idle.png",
+        "d0_walk": "res://assets/units/kirill/kirill_d0_walk.png",
+        "d0_attack": "res://assets/units/kirill/kirill_d0_attack.png",
+        "d0_ability": "res://assets/units/kirill/kirill_d0_ability.png",
+        "d0_death": "res://assets/units/kirill/kirill_d0_death.png",
+        "d1_idle": "res://assets/units/kirill/kirill_d1_idle.png",
+        "d1_walk": "res://assets/units/kirill/kirill_d1_walk.png",
+        "d1_attack": "res://assets/units/kirill/kirill_d1_attack.png",
+        "d1_ability": "res://assets/units/kirill/kirill_d1_ability.png",
+        "d1_death": "res://assets/units/kirill/kirill_d1_death.png",
+        "d2_idle": "res://assets/units/kirill/kirill_d2_idle.png",
+        "d2_walk": "res://assets/units/kirill/kirill_d2_walk.png",
+        "d2_attack": "res://assets/units/kirill/kirill_d2_attack.png",
+        "d2_ability": "res://assets/units/kirill/kirill_d2_ability.png",
+        "d2_death": "res://assets/units/kirill/kirill_d2_death.png",
+        "d3_idle": "res://assets/units/kirill/kirill_d3_idle.png",
+        "d3_walk": "res://assets/units/kirill/kirill_d3_walk.png",
+        "d3_attack": "res://assets/units/kirill/kirill_d3_attack.png",
+        "d3_ability": "res://assets/units/kirill/kirill_d3_ability.png",
+        "d3_death": "res://assets/units/kirill/kirill_d3_death.png"
+      },
+      "pipeline_dir": "blender/unit_upgrade/warrior_kirill_*"
+    },
+    "egor": {
+      "label": "Егор",
+      "role": "стрелок пробками",
+      "height_m": 1.78,
+      "sheets": {
+        "d0_idle": "res://assets/units/egor/egor_d0_idle.png",
+        "d0_walk": "res://assets/units/egor/egor_d0_walk.png",
+        "d0_attack": "res://assets/units/egor/egor_d0_attack.png",
+        "d0_ability": "res://assets/units/egor/egor_d0_ability.png",
+        "d0_death": "res://assets/units/egor/egor_d0_death.png",
+        "d1_idle": "res://assets/units/egor/egor_d1_idle.png",
+        "d1_walk": "res://assets/units/egor/egor_d1_walk.png",
+        "d1_attack": "res://assets/units/egor/egor_d1_attack.png",
+        "d1_ability": "res://assets/units/egor/egor_d1_ability.png",
+        "d1_death": "res://assets/units/egor/egor_d1_death.png",
+        "d2_idle": "res://assets/units/egor/egor_d2_idle.png",
+        "d2_walk": "res://assets/units/egor/egor_d2_walk.png",
+        "d2_attack": "res://assets/units/egor/egor_d2_attack.png",
+        "d2_ability": "res://assets/units/egor/egor_d2_ability.png",
+        "d2_death": "res://assets/units/egor/egor_d2_death.png",
+        "d3_idle": "res://assets/units/egor/egor_d3_idle.png",
+        "d3_walk": "res://assets/units/egor/egor_d3_walk.png",
+        "d3_attack": "res://assets/units/egor/egor_d3_attack.png",
+        "d3_ability": "res://assets/units/egor/egor_d3_ability.png",
+        "d3_death": "res://assets/units/egor/egor_d3_death.png"
+      },
+      "pipeline_dir": "blender/unit_upgrade/warrior_egor_*"
+    },
+    "lev": {
+      "label": "Лев",
+      "role": "бочкобой, стенолом",
+      "height_m": 1.85,
+      "sheets": {
+        "d0_idle": "res://assets/units/lev/lev_d0_idle.png",
+        "d0_walk": "res://assets/units/lev/lev_d0_walk.png",
+        "d0_attack": "res://assets/units/lev/lev_d0_attack.png",
+        "d0_ability": "res://assets/units/lev/lev_d0_ability.png",
+        "d0_death": "res://assets/units/lev/lev_d0_death.png",
+        "d1_idle": "res://assets/units/lev/lev_d1_idle.png",
+        "d1_walk": "res://assets/units/lev/lev_d1_walk.png",
+        "d1_attack": "res://assets/units/lev/lev_d1_attack.png",
+        "d1_ability": "res://assets/units/lev/lev_d1_ability.png",
+        "d1_death": "res://assets/units/lev/lev_d1_death.png",
+        "d2_idle": "res://assets/units/lev/lev_d2_idle.png",
+        "d2_walk": "res://assets/units/lev/lev_d2_walk.png",
+        "d2_attack": "res://assets/units/lev/lev_d2_attack.png",
+        "d2_ability": "res://assets/units/lev/lev_d2_ability.png",
+        "d2_death": "res://assets/units/lev/lev_d2_death.png",
+        "d3_idle": "res://assets/units/lev/lev_d3_idle.png",
+        "d3_walk": "res://assets/units/lev/lev_d3_walk.png",
+        "d3_attack": "res://assets/units/lev/lev_d3_attack.png",
+        "d3_ability": "res://assets/units/lev/lev_d3_ability.png",
+        "d3_death": "res://assets/units/lev/lev_d3_death.png"
+      },
+      "pipeline_dir": "blender/unit_upgrade/warrior_lev_*"
+    },
+    "artem": {
+      "label": "Артём",
+      "role": "герой атаки и защиты",
+      "height_m": 2.05,
+      "sheets": {
+        "d0_idle": "res://assets/units/artem/artem_d0_idle.png",
+        "d0_walk": "res://assets/units/artem/artem_d0_walk.png",
+        "d0_attack": "res://assets/units/artem/artem_d0_attack.png",
+        "d0_ability": "res://assets/units/artem/artem_d0_ability.png",
+        "d0_death": "res://assets/units/artem/artem_d0_death.png",
+        "d1_idle": "res://assets/units/artem/artem_d1_idle.png",
+        "d1_walk": "res://assets/units/artem/artem_d1_walk.png",
+        "d1_attack": "res://assets/units/artem/artem_d1_attack.png",
+        "d1_ability": "res://assets/units/artem/artem_d1_ability.png",
+        "d1_death": "res://assets/units/artem/artem_d1_death.png",
+        "d2_idle": "res://assets/units/artem/artem_d2_idle.png",
+        "d2_walk": "res://assets/units/artem/artem_d2_walk.png",
+        "d2_attack": "res://assets/units/artem/artem_d2_attack.png",
+        "d2_ability": "res://assets/units/artem/artem_d2_ability.png",
+        "d2_death": "res://assets/units/artem/artem_d2_death.png",
+        "d3_idle": "res://assets/units/artem/artem_d3_idle.png",
+        "d3_walk": "res://assets/units/artem/artem_d3_walk.png",
+        "d3_attack": "res://assets/units/artem/artem_d3_attack.png",
+        "d3_ability": "res://assets/units/artem/artem_d3_ability.png",
+        "d3_death": "res://assets/units/artem/artem_d3_death.png"
+      },
+      "pipeline_dir": "blender/unit_upgrade/warrior_artem_*"
+    }
+  }
+}

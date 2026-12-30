@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "camera": "same as assets/buildings/sprites_manifest.json",
+  "sprites": {
+    "cypress_1": {
+      "texture": "res://assets/decor/cypress_1.png",
+      "alpha_bbox_px": [
+        220,
+        115,
+        293,
+        351
+      ],
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ],
+      "source": "decor_upgrade/cypress_1.png",
+      "art_top_px": 115,
+      "reference_height_px": 227
+    },
+    "cypress_2": {
+      "texture": "res://assets/decor/cypress_2.png",
+      "alpha_bbox_px": [
+        216,
+        98,
+        295,
+        352
+      ],
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ],
+      "source": "decor_upgrade/cypress_2.png",
+      "art_top_px": 98,
+      "reference_height_px": 244
+    },
+    "cypress_3": {
+      "texture": "res://assets/decor/cypress_3.png",
+      "alpha_bbox_px": [
+        215,
+        81,
+        300,
+        353
+      ],
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ],
+      "source": "decor_upgrade/cypress_3.png",
+      "art_top_px": 81,
+      "reference_height_px": 261
+    },
+    "planter_1": {
+      "texture": "res://assets/decor/planter_1.png",
+      "alpha_bbox_px": [
+        222,
+        268,
+        290,
+        353
+      ],
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ],
+      "source": "renders/map/planter_1.png",
+      "art_top_px": 268,
+      "reference_height_px": 74
+    },
+    "planter_2": {
+      "texture": "res://assets/decor/planter_2.png",
+      "alpha_bbox_px": [
+        222,
+        267,
+        290,
+        353
+      ],
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ],
+      "source": "renders/map/planter_2.png",
+      "art_top_px": 267,
+      "reference_height_px": 75
+    },
+    "olive_1": {
+      "texture": "res://assets/decor/olive_1.png",
+      "source": "decor_upgrade/olive_1.png",
+      "alpha_bbox_px": [
+        159,
+        144,
+        349,
+        351
+      ],
+      "art_top_px": 144,
+      "reference_height_px": 198,
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ]
+    },
+    "olive_2": {
+      "texture": "res://assets/decor/olive_2.png",
+      "source": "decor_upgrade/olive_2.png",
+      "alpha_bbox_px": [
+        134,
+        122,
+        370,
+        353
+      ],
+      "art_top_px": 122,
+      "reference_height_px": 220,
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ]
+    },
+    "olive_3": {
+      "texture": "res://assets/decor/olive_3.png",
+      "source": "decor_upgrade/olive_3.png",
+      "alpha_bbox_px": [
+        155,
+        127,
+        363,
+        352
+      ],
+      "art_top_px": 127,
+      "reference_height_px": 215,
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ]
+    }
+  },
+  "description": "Village decor sprites rendered with the shared 2:1 sprite camera; runtime textures 512x512, logical layout raster 256x256 (anchor 128,171); layered cypresses and olive trees from blender/build_decor_upgrade.py",
+  "logical_design_px": [
+    256,
+    256,
+    128,
+    171
+  ],
+  "rubble": {
+    "rubble_1_1": {
+      "texture": "res://assets/decor/rubble_1_1.png",
+      "source": "rubble_upgrade/rubble_1_1.png",
+      "size_cells": [
+        1,
+        1
+      ],
+      "variant": 1,
+      "alpha_bbox_px": [
+        217,
+        312,
+        296,
+        358
+      ],
+      "art_top_px": 312,
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ]
+    },
+    "rubble_1_2": {
+      "texture": "res://assets/decor/rubble_1_2.png",
+      "source": "rubble_upgrade/rubble_1_2.png",
+      "size_cells": [
+        1,
+        1
+      ],
+      "variant": 2,
+      "alpha_bbox_px": [
+        213,
+        310,
+        299,
+        365
+      ],
+      "art_top_px": 310,
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ]
+    },
+    "rubble_2_1": {
+      "texture": "res://assets/decor/rubble_2_1.png",
+      "source": "rubble_upgrade/rubble_2_1.png",
+      "size_cells": [
+        2,
+        2
+      ],
+      "variant": 1,
+      "alpha_bbox_px": [
+        187,
+        296,
+        345,
+        380
+      ],
+      "art_top_px": 296,
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ]
+    },
+    "rubble_2_2": {
+      "texture": "res://assets/decor/rubble_2_2.png",
+      "source": "rubble_upgrade/rubble_2_2.png",
+      "size_cells": [
+        2,
+        2
+      ],
+      "variant": 2,
+      "alpha_bbox_px": [
+        182,
+        292,
+        329,
+        375
+      ],
+      "art_top_px": 292,
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ]
+    },
+    "rubble_3_1": {
+      "texture": "res://assets/decor/rubble_3_1.png",
+      "source": "rubble_upgrade/rubble_3_1.png",
+      "size_cells": [
+        3,
+        3
+      ],
+      "variant": 1,
+      "alpha_bbox_px": [
+        143,
+        281,
+        367,
+        400
+      ],
+      "art_top_px": 281,
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ]
+    },
+    "rubble_3_2": {
+      "texture": "res://assets/decor/rubble_3_2.png",
+      "source": "rubble_upgrade/rubble_3_2.png",
+      "size_cells": [
+        3,
+        3
+      ],
+      "variant": 2,
+      "alpha_bbox_px": [
+        167,
+        241,
+        370,
+        391
+      ],
+      "art_top_px": 241,
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ]
+    },
+    "rubble_4_1": {
+      "texture": "res://assets/decor/rubble_4_1.png",
+      "source": "rubble_upgrade/rubble_4_1.png",
+      "size_cells": [
+        4,
+        4
+      ],
+      "variant": 1,
+      "alpha_bbox_px": [
+        109,
+        248,
+        382,
+        413
+      ],
+      "art_top_px": 248,
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ]
+    },
+    "rubble_4_2": {
+      "texture": "res://assets/decor/rubble_4_2.png",
+      "source": "rubble_upgrade/rubble_4_2.png",
+      "size_cells": [
+        4,
+        4
+      ],
+      "variant": 2,
+      "alpha_bbox_px": [
+        124,
+        233,
+        400,
+        407
+      ],
+      "art_top_px": 233,
+      "anchor_px": [
+        256,
+        342
+      ],
+      "texture_size_px": [
+        512,
+        512
+      ]
+    }
+  },
+  "rubble_note": "3D rubble sprites with beer puddles; selected by footprint size and building id in rubble_view.gd"
+}

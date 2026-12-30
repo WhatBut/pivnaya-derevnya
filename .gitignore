@@ -1,0 +1,22 @@
+# Godot 4 cache and local settings
+.godot/
+
+# Logs and temporary files
+tests/*.log
+tests/.tmp/
+tools/__pycache__/
+__pycache__/
+*.pyc
+*.tmp
+*.blend1
+
+# Local build tools and downloaded export templates
+build_tools/
+build/
+dist/
+
+# Blender's local OptiX cache
+optix7cache.db
+
+# Stray empty file created by a shell redirection
+--

@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "description": "Анимации зданий: кадры рендерятся из финальных сцен 04_lighting тем же Blender-пайплайном и той же камерой, что и статичные спрайты.",
+  "frame_size_px": [512, 512],
+  "frame_anchor_px": [256.0, 342.0],
+  "design_size_px": [256, 256],
+  "design_anchor_px": [128.0, 171.0],
+  "display_scale": 0.5,
+  "assets": {
+    "brewery_lvl1": {
+      "kind": "brewery", "level": 1, "label": "Пивоварня · L1", "resource": "melnik",
+      "animator": "brewery", "blend": "brewery_upgrade/04_lighting.blend",
+      "states": {"idle": {"frames": 8, "fps": 7.0, "yaws": 1}}
+    },
+    "brewery_lvl2": {
+      "kind": "brewery", "level": 2, "label": "Пивоварня · L2", "resource": "melnik",
+      "animator": "brewery", "blend": "brewery_upgrade/brewery_lvl2_04_lighting.blend",
+      "states": {"idle": {"frames": 8, "fps": 7.0, "yaws": 1}}
+    },
+    "bar_lvl1": {
+      "kind": "bar", "level": 1, "label": "Бар · L1", "resource": "melnik",
+      "animator": "bar", "blend": "bar_upgrade/bar_l1_04_lighting.blend",
+      "states": {"idle": {"frames": 10, "fps": 7.5, "yaws": 1}}
+    },
+    "bar_lvl2": {
+      "kind": "bar", "level": 2, "label": "Бар · L2", "resource": "melnik",
+      "animator": "bar", "blend": "bar_upgrade/bar_l2_04_lighting.blend",
+      "states": {"idle": {"frames": 10, "fps": 7.5, "yaws": 1}}
+    },
+    "melnik_storage_tier1": {
+      "kind": "melnik_storage", "level": 1, "label": "Склад Мельника · T1", "resource": "melnik",
+      "animator": "storage", "blend": "storage_upgrade/melnik_storage_t1_04_lighting.blend",
+      "states": {"idle": {"frames": 8, "fps": 7.0, "yaws": 1}}
+    },
+    "melnik_storage_tier2": {
+      "kind": "melnik_storage", "level": 4, "label": "Склад Мельника · T2", "resource": "melnik",
+      "animator": "storage", "blend": "storage_upgrade/melnik_storage_t2_04_lighting.blend",
+      "states": {"idle": {"frames": 8, "fps": 7.0, "yaws": 1}}
+    },
+    "melnik_storage_tier3": {
+      "kind": "melnik_storage", "level": 7, "label": "Склад Мельника · T3", "resource": "melnik",
+      "animator": "storage", "blend": "storage_upgrade/melnik_storage_t3_04_lighting.blend",
+      "states": {"idle": {"frames": 8, "fps": 7.0, "yaws": 1}}
+    },
+    "badlight_storage_tier1": {
+      "kind": "badlight_storage", "level": 1, "label": "Склад Бадлайта · T1", "resource": "badlight",
+      "animator": "storage", "blend": "storage_upgrade/badlight_storage_t1_04_lighting.blend",
+      "states": {"idle": {"frames": 8, "fps": 7.0, "yaws": 1}}
+    },
+    "badlight_storage_tier2": {
+      "kind": "badlight_storage", "level": 4, "label": "Склад Бадлайта · T2", "resource": "badlight",
+      "animator": "storage", "blend": "storage_upgrade/badlight_storage_t2_04_lighting.blend",
+      "states": {"idle": {"frames": 8, "fps": 7.0, "yaws": 1}}
+    },
+    "badlight_storage_tier3": {
+      "kind": "badlight_storage", "level": 7, "label": "Склад Бадлайта · T3", "resource": "badlight",
+      "animator": "storage", "blend": "storage_upgrade/badlight_storage_t3_04_lighting.blend",
+      "states": {"idle": {"frames": 8, "fps": 7.0, "yaws": 1}}
+    },
+    "melnik_well_tier1": {
+      "kind": "melnik_well", "level": 1, "label": "Скважина Мельника · T1", "resource": "melnik",
+      "animator": "well", "blend": "well_upgrade/melnik_well_t1_04_lighting.blend",
+      "states": {"idle": {"frames": 8, "fps": 7.5, "yaws": 1}}
+    },
+    "melnik_well_tier2": {
+      "kind": "melnik_well", "level": 3, "label": "Скважина Мельника · T2", "resource": "melnik",
+      "animator": "well", "blend": "well_upgrade/melnik_well_t2_04_lighting.blend",
+      "states": {"idle": {"frames": 8, "fps": 7.5, "yaws": 1}}
+    },
+    "badlight_well_tier1": {
+      "kind": "badlight_well", "level": 1, "label": "Скважина Бадлайта · T1", "resource": "badlight",
+      "animator": "well", "blend": "well_upgrade/badlight_well_t1_04_lighting.blend",
+      "states": {"idle": {"frames": 8, "fps": 7.5, "yaws": 1}}
+    },
+    "badlight_well_tier2": {
+      "kind": "badlight_well", "level": 3, "label": "Скважина Бадлайта · T2", "resource": "badlight",
+      "animator": "well", "blend": "well_upgrade/badlight_well_t2_04_lighting.blend",
+      "states": {"idle": {"frames": 8, "fps": 7.5, "yaws": 1}}
+    },
+    "cannon_lvl1": {
+      "kind": "cannon", "level": 1, "label": "Пивная пушка · L1", "resource": "",
+      "animator": "cannon", "blend": "cannon_upgrade/cannon_l1_04_lighting.blend",
+      "states": {
+        "idle": {"frames": 4, "fps": 5.0, "yaws": 16},
+        "fire": {"frames": 6, "fps": 14.0, "yaws": 16}
+      }
+    },
+    "cannon_lvl2": {
+      "kind": "cannon", "level": 2, "label": "Пивная пушка · L2", "resource": "",
+      "animator": "cannon", "blend": "cannon_upgrade/cannon_l2_04_lighting.blend",
+      "states": {
+        "idle": {"frames": 4, "fps": 5.0, "yaws": 16},
+        "fire": {"frames": 6, "fps": 14.0, "yaws": 16}
+      }
+    },
+    "crane_lvl1": {
+      "kind": "crane", "level": 1, "label": "Пивной кран · L1", "resource": "",
+      "animator": "crane", "blend": "crane_upgrade/crane_l1_04_lighting.blend",
+      "states": {
+        "idle": {"frames": 8, "fps": 7.0, "yaws": 1},
+        "work": {"frames": 6, "fps": 12.0, "yaws": 1}
+      }
+    },
+    "crane_lvl2": {
+      "kind": "crane", "level": 2, "label": "Пивной кран · L2", "resource": "",
+      "animator": "crane", "blend": "crane_upgrade/crane_l2_04_lighting.blend",
+      "states": {
+        "idle": {"frames": 8, "fps": 7.0, "yaws": 1},
+        "work": {"frames": 6, "fps": 12.0, "yaws": 1}
+      }
+    },
+    "altar_lvl1": {
+      "kind": "altar", "level": 1, "label": "Алтарь Артёма", "resource": "",
+      "animator": "altar", "blend": "altar_upgrade/altar_04_lighting.blend",
+      "states": {
+        "idle": {"frames": 8, "fps": 6.0, "yaws": 1},
+        "work": {"frames": 6, "fps": 12.0, "yaws": 1}
+      }
+    }
+  }
+}

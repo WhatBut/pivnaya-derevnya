@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/buildings/brewery_lvl1.png" id="1_texture"]
+
+[node name="Brewery" type="Node2D"]
+y_sort_enabled = true
+metadata/base_anchor_px = Vector2(256, 342)
+metadata/art_top_px = 20.0
+metadata/base_footprint_px = Vector2(512, 256)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.5, 0.5)
+offset = Vector2(0, -86)
+texture = ExtResource("1_texture")

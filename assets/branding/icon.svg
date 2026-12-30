@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3026"/>
+      <stop offset="1" stop-color="#0b120f"/>
+    </linearGradient>
+    <linearGradient id="beer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efbd55"/>
+      <stop offset="1" stop-color="#c8862e"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="23" fill="none" stroke="#e7be6d" stroke-opacity="0.6" stroke-width="2"/>
+  <path d="M64 20 L108 46 L64 72 L20 46 Z" fill="#d6bc88" fill-opacity="0.25" stroke="#e7be6d" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M82 59 H90 Q101 59 101 70 V77 Q101 88 90 88 H82" fill="none" stroke="#6f4a22" stroke-width="10" stroke-linecap="round"/>
+  <path d="M82 59 H90 Q101 59 101 70 V77 Q101 88 90 88 H82" fill="none" stroke="#e7be6d" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M43 49 H81 V94 Q81 102 73 102 H51 Q43 102 43 94 Z" fill="url(#beer)" stroke="#5d3b1a" stroke-width="3.2" stroke-linejoin="round"/>
+  <rect x="48.5" y="63" width="5" height="29" rx="2.5" fill="#ffe6a8" opacity="0.62"/>
+  <rect x="58" y="74" width="15" height="3" rx="1.5" fill="#fff1c9" opacity="0.4"/>
+  <rect x="58" y="84" width="15" height="3" rx="1.5" fill="#9a5c1f" opacity="0.5"/>
+  <path d="M38 50 Q36 37 49 34 Q52 24 64 28 Q75 22 82 33 Q96 36 92 50 Q89 59 78 56 Q72 65 63 58 Q54 65 47 57 Q41 59 38 50 Z" fill="#f8eed6" stroke="#7a5a2a" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="55" cy="46" r="3.2" fill="#fffaf0" opacity="0.9"/>
+  <circle cx="72" cy="42" r="2.4" fill="#fffaf0" opacity="0.9"/>
+  <circle cx="64" cy="38" r="1.7" fill="#fffaf0" opacity="0.8"/>
+  <circle cx="83" cy="47" r="2" fill="#fffaf0" opacity="0.8"/>
+</svg>

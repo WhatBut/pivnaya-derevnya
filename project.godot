@@ -1,0 +1,42 @@
+; Конфигурация проекта «Пивная деревня».
+; Godot 4.8, GDScript. Основная сцена — изометрическая карта (этап 1).
+
+config_version=5
+
+[application]
+
+config/name="Пивная деревня"
+config/version="1.0.0"
+config/description="Тактическая стратегия 2.5D: деревня над древней залежью Пива. Этапы 1–9 — деревня, строительство, армия, тренировочный бой, защитные сооружения, способности с Артёмом, матч из двух раундов с наградами, бот трёх сложностей с отчётом, финальная ренессансная графика, анимации и звук, матч по локальной сети с авторитетным хостом. После этапа 9 добавлены три чужие эталонные деревни для матча, автоматическая добыча скважин и активация способностей воинов одним нажатием."
+run/main_scene="res://scenes/main/main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://assets/branding/icon.svg"
+config/windows_native_icon="res://assets/branding/icon.ico"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.0431373, 0.0666667, 0.054902, 1)
+
+[autoload]
+
+GameData="*res://sim/game_data.gd"
+VillageService="*res://sim/village_service.gd"
+BattleService="*res://sim/battle_service.gd"
+MatchService="*res://sim/match_service.gd"
+AudioService="*res://audio/audio_service.gd"
+NetService="*res://net/net_service.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.0431373, 0.0666667, 0.054902, 1)
+textures/canvas_textures/default_texture_filter=1
