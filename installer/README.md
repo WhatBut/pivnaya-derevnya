@@ -10,7 +10,7 @@ CHANGELOG и VERSION.
 Сборка из корня проекта:
 
 ```powershell
-pwsh -File tools/build_windows_release.ps1
+powershell -ExecutionPolicy Bypass -File tools\build_windows_release.ps1
 ```
 
 Скрипт запускает импорт Godot, экспорт Windows-версии и компиляцию Inno Setup.

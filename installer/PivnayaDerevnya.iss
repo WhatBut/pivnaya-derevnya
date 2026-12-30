@@ -1,4 +1,4 @@
-; Установщик «Пивной деревни» 1.0.0 для Windows x64.
+﻿; Установщик «Пивной деревни» 1.0.0 для Windows x64.
 ; Сборка: ISCC.exe installer\PivnayaDerevnya.iss
 
 #define MyAppName "Пивная деревня"
@@ -8,7 +8,7 @@
 #define MyAppId "212cf9f2-3128-4777-b78a-a90eaca6a767"
 
 [Setup]
-AppId={{{#MyAppId}}}
+AppId={{{#MyAppId}}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
