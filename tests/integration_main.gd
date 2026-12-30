@@ -58,13 +58,15 @@ func _frames(count: int) -> void:
 		await get_tree().process_frame
 
 
-func _reset_scene(save_path: String = DEFAULT_SAVE) -> void:
+func _reset_scene(save_path: String = DEFAULT_SAVE, starter_wells: bool = false) -> void:
 	if main != null and is_instance_valid(main):
 		main.queue_free()
 		await _frames(1)
 		main = null
 	SaveStore.delete_all(save_path)
-	VillageService.use_save_path(save_path)
+	# Большинство тестов проверяют механику на чистом холсте; тест новой игры
+	# явно запрашивает боевой старт со скважинами.
+	VillageService.use_save_path(save_path, starter_wells)
 	main = MAIN_SCENE.instantiate()
 	add_child(main)
 	await _frames(2)
@@ -136,23 +138,31 @@ func _reset_camera(zoom_value: float) -> void:
 # ---------------------------------------------------------------------------
 
 func test_01_scene_and_new_village():
-	await _reset_scene()
+	await _reset_scene(DEFAULT_SAVE, true)
 	var state: VillageState = main.state
 	check_eq(VillageService.load_status, "new", "новая деревня при отсутствии сохранения")
 	check_eq(state.resources, {"melnik": 500, "badlight": 250}, "стартовые ресурсы из JSON")
-	check_eq(state.buildings.size(), 1, "в новой деревне одна постройка")
+	check_eq(state.buildings.size(), 3, "в новой деревне Пивоварня и две стартовые скважины")
 	var brewery := state.brewery()
 	check_eq(str(brewery["kind"]), "brewery", "это Пивоварня")
 	check_eq(int(brewery["level"]), 1, "уровень 1")
 	check_eq(brewery["origin"], Vector2i(33, 33), "Пивоварня по центру зоны 60×60")
 	check_eq(int(state.building_at(Vector2i(36, 36)).get("id", -1)), int(brewery["id"]), "клетка 36:36 занята Пивоварней")
+	var starter_melnik := state.building_at(VillageState.STARTER_MELNIK_WELL_ORIGIN)
+	var starter_badlight := state.building_at(VillageState.STARTER_BADLIGHT_WELL_ORIGIN)
+	check_eq(str(starter_melnik.get("kind", "")), "melnik_well", "на старте есть скважина Мельника")
+	check_eq(str(starter_badlight.get("kind", "")), "badlight_well", "на старте есть скважина Бадлайта")
+	check_eq(int(starter_melnik.get("level", 0)), 1, "стартовая скважина Мельника 1-го уровня")
+	check_eq(int(starter_badlight.get("level", 0)), 1, "стартовая скважина Бадлайта 1-го уровня")
+	check_eq(state.count_buildings("melnik_well"), 1, "скважина Мельника на старте одна")
+	check_eq(state.count_buildings("badlight_well"), 1, "скважина Бадлайта на старте одна")
 	check_eq(state.capacity_for("melnik"), 1000, "вместимость Мельника 1000")
 	check_eq(state.capacity_for("badlight"), 1000, "вместимость Бадлайта 1000")
 	check_eq(main.hud._resource_value_labels["melnik"].text, "500", "HUD: Мельник 500")
 	check_eq(main.hud._resource_value_labels["badlight"].text, "250", "HUD: Бадлайт 250")
 	check_eq(main.hud._resource_cap_labels["melnik"].text, "/ 1 000", "HUD: вместимость Мельника")
 	check_eq(main.hud._resource_cap_labels["badlight"].text, "/ 1 000", "HUD: вместимость Бадлайта")
-	check_eq(main.hud._profile_stats_values.text, "ур. 1\n1\n0 / 30", "профиль: уровень Пивоварни, число построек и стен")
+	check_eq(main.hud._profile_stats_values.text, "ур. 1\n3\n0 / 30", "профиль: уровень Пивоварни, число построек и стен")
 	check_eq(main.hud.profile_button.text, "Пивовар  ·  ур. 1", "кнопка профиля показывает уровень Пивоварни")
 	check_eq(main.hud._resources_row.get_child_count(), 2, "сверху только две плашки ресурсов")
 	check_true(not main.hud._hints_panel.visible, "подсказка режима не занимает место в обычном режиме")
@@ -196,7 +206,11 @@ func test_01_scene_and_new_village():
 			roads_layer.z_index >= main.terrain.z_index and roads_layer.z_index < int(decor_layer.z_index),
 			"дорожки лежат над землёй, но под площадью, деревьями и постройками"
 		)
-	check_eq(main.buildings.get_view_count(), 1, "одно представление постройки")
+	check_eq(main.buildings.get_view_count(), 3, "три представления построек")
+	var melnik_view: Node2D = main.buildings.view_for(int(starter_melnik["id"]))
+	var badlight_view: Node2D = main.buildings.view_for(int(starter_badlight["id"]))
+	check_true(melnik_view != null and str(melnik_view.get("kind")) == "melnik_well", "у стартовой скважины Мельника есть 3D-вид")
+	check_true(badlight_view != null and str(badlight_view.get("kind")) == "badlight_well", "у стартовой скважины Бадлайта есть 3D-вид")
 	var view: Node2D = main.buildings.view_for(int(brewery["id"]))
 	check_true(view != null, "представление Пивоварни создано")
 	if view != null:

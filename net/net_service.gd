@@ -618,7 +618,7 @@ func _build_client_match_view(snapshot: Dictionary) -> void:
 	m.player_village = VillageService.state
 	m.opponent_village = VillageState.from_dict(GameData.balance, _client_host_village_data)
 	if m.opponent_village == null:
-		m.opponent_village = VillageState.create_new(GameData.balance)
+		m.opponent_village = VillageState.create_new_game(GameData.balance)
 	m.seed_value = _client_seed
 	m.bots = {}
 	m.bot_difficulty = ""

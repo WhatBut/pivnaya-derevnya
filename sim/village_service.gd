@@ -32,11 +32,14 @@ func _path_from_environment() -> String:
 	return DEFAULT_SAVE_PATH
 
 
-func use_save_path(path: String) -> void:
+func use_save_path(path: String, starter_wells: bool = false) -> void:
 	## Переключает деревню на другой файл (нужно тестам и инструментам).
+	## Без сохранения создаёт базовую деревню без стартовых скважин, чтобы
+	## тесты и инструменты получали предсказуемый чистый холст. Боевой запуск
+	## идёт через _ready() → load_or_create() и получает стартовые скважины.
 	_disconnect_state()
 	save_path = path
-	load_or_create()
+	load_or_create(starter_wells)
 
 
 func replace_state_from_dict(data: Dictionary) -> bool:
@@ -56,7 +59,7 @@ func replace_state_from_dict(data: Dictionary) -> bool:
 	return true
 
 
-func load_or_create() -> void:
+func load_or_create(starter_wells: bool = true) -> void:
 	_disconnect_state()
 	_balance = GameData.balance
 	_autosave_elapsed = 0.0
@@ -79,7 +82,7 @@ func load_or_create() -> void:
 	if state == null:
 		if FileAccess.file_exists(SaveStore.absolute_path(save_path)):
 			load_status = "corrupt"
-		state = VillageState.create_new(_balance)
+		state = VillageState.create_new_game(_balance) if starter_wells else VillageState.create_new(_balance)
 	state.mutated.connect(_on_state_mutated)
 
 

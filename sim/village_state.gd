@@ -9,6 +9,10 @@ signal mutated
 const SAVE_VERSION := 2
 const RESOURCE_IDS: Array[String] = ["melnik", "badlight"]
 const TRAINABLE_KINDS: Array[String] = ["kirill", "egor", "lev"]
+## Стартовые скважины новой игры. Стоят по разные стороны от Пивоварни,
+## не перекрывают её и оставляют место для первой стройки.
+const STARTER_MELNIK_WELL_ORIGIN := Vector2i(26, 36)
+const STARTER_BADLIGHT_WELL_ORIGIN := Vector2i(36, 26)
 ## Размер поля в сохранениях до перехода на карту 70 x 70. Такие записи
 ## сдвигаются к новому центру при загрузке, чтобы старая деревня осталась
 ## на площади, а не уехала в угол.
@@ -53,6 +57,24 @@ static func create_new(balance_data: Dictionary) -> VillageState:
 		"stored": 0.0,
 	})
 	state.next_id += 1
+	return state
+
+
+static func create_new_game(balance_data: Dictionary) -> VillageState:
+	## Деревня новой игры: Пивоварня 1 и по одной стартовой скважине каждого
+	## вида. Отдельный конструктор нужен, чтобы базовые фикстуры, эталонные
+	## деревни и инструменты могли получить чистый холст через create_new().
+	var state := create_new(balance_data)
+	for kind in ["melnik_well", "badlight_well"]:
+		var origin: Vector2i = STARTER_MELNIK_WELL_ORIGIN if kind == "melnik_well" else STARTER_BADLIGHT_WELL_ORIGIN
+		state._append_building({
+			"id": state.next_id,
+			"kind": kind,
+			"origin": origin,
+			"level": 1,
+			"stored": 0.0,
+		})
+		state.next_id += 1
 	return state
 
 

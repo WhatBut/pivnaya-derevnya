@@ -2,7 +2,7 @@
 ; Сборка: ISCC.exe installer\PivnayaDerevnya.iss
 
 #define MyAppName "Пивная деревня"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "WhatBut"
 #define MyAppExeName "PivnayaDerevnya.exe"
 #define MyAppId "212cf9f2-3128-4777-b78a-a90eaca6a767"
@@ -29,8 +29,8 @@ WizardStyle=modern
 ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 MinVersion=10.0
-VersionInfoVersion=1.0.0.0
-VersionInfoProductVersion=1.0.0.0
+VersionInfoVersion=1.0.1.0
+VersionInfoProductVersion=1.0.1.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoProductName={#MyAppName}
 VersionInfoDescription={#MyAppName} — установщик

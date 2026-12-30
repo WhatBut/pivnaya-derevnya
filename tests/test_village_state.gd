@@ -85,6 +85,40 @@ func test_initial_village():
 	check_eq(state.footprint_cells(main_building).size(), 16, "16 клеток Пивоварни")
 
 
+func test_new_game_starter_wells():
+	var state := VillageState.create_new_game(data)
+	check_eq(state.resources, {"melnik": 500, "badlight": 250}, "новая игра: стартовые ресурсы 500/250")
+	check_eq(state.buildings.size(), 3, "новая игра: Пивоварня и две стартовые скважины")
+	check_eq(state.count_buildings("brewery"), 1, "новая игра: одна Пивоварня")
+	check_eq(state.count_buildings("melnik_well"), 1, "новая игра: одна скважина Мельника")
+	check_eq(state.count_buildings("badlight_well"), 1, "новая игра: одна скважина Бадлайта")
+	var brewery := state.brewery()
+	check_eq(brewery.get("origin"), Vector2i(33, 33), "новая игра: Пивоварня по центру")
+	check_eq(int(brewery.get("id", -1)), 1, "новая игра: id Пивоварни 1")
+	var melnik_well := state.building_at(VillageState.STARTER_MELNIK_WELL_ORIGIN)
+	check_eq(str(melnik_well.get("kind", "")), "melnik_well", "стартовая скважина слева от Пивоварни — Мельника")
+	check_eq(int(melnik_well.get("level", 0)), 1, "скважина Мельника на старте 1-го уровня")
+	check_eq(int(melnik_well.get("id", -1)), 2, "скважина Мельника получила id 2")
+	check_eq(int(state.building_at(Vector2i(27, 37)).get("id", -1)), 2, "скважина Мельника занимает весь след 2×2")
+	var badlight_well := state.building_at(VillageState.STARTER_BADLIGHT_WELL_ORIGIN)
+	check_eq(str(badlight_well.get("kind", "")), "badlight_well", "стартовая скважина справа от Пивоварни — Бадлайта")
+	check_eq(int(badlight_well.get("level", 0)), 1, "скважина Бадлайта на старте 1-го уровня")
+	check_eq(int(badlight_well.get("id", -1)), 3, "скважина Бадлайта получила id 3")
+	check_eq(int(state.building_at(Vector2i(37, 27)).get("id", -1)), 3, "скважина Бадлайта занимает весь след 2×2")
+	check_eq(state.next_id, 4, "новая игра: следующий id постройки 4")
+	check_true(state.building_at(Vector2i(32, 33)).is_empty(), "новая игра: между Пивоварней и скважиной остаётся проход")
+	check_true(state.building_at(Vector2i(37, 36)).is_empty(), "новая игра: справа от Пивоварни остаётся свободная клетка")
+	check_eq(state.capacity_for("melnik"), 1000, "новая игра: стартовая вместимость Мельника 1000")
+	check_eq(state.capacity_for("badlight"), 1000, "новая игра: стартовая вместимость Бадлайта 1000")
+	check_true(state.advance(6.0), "новая игра: стартовые скважины сразу добывают")
+	check_eq(int(state.resources["melnik"]), 510, "за 6 секунд скважина Мельника дала 10 Мельника")
+	check_eq(int(state.resources["badlight"]), 255, "за 6 секунд скважина Бадлайта дала 5 Бадлайта")
+
+	var base := VillageState.create_new(data)
+	check_eq(base.buildings.size(), 1, "базовая фабрика create_new по-прежнему даёт только Пивоварню")
+	check_eq(base.count_buildings("melnik_well"), 0, "базовая фабрика не добавляет скважин")
+
+
 func test_brewery_upgrade():
 	var state := _fresh()
 	var brewery_id := int(state.brewery()["id"])
